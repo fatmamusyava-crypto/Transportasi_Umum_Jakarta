@@ -1,0 +1,1789 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="css/leaflet.css">
+        <link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
+        <link rel="stylesheet" href="css/qgis2web.css">
+        <link rel="stylesheet" href="css/fontawesome-all.min.css">
+        <link rel="stylesheet" href="css/filter.css">
+<link rel="stylesheet" href="css/nouislider.min.css">
+        <link rel="stylesheet" href="css/leaflet.photon.css">
+        <link rel="stylesheet" href="css/leaflet-measure.css">
+        <style>
+        *{box-sizing:border-box}
+        html,body{margin:0;padding:0;min-height:100%;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#263746;background:#f5f7f8}
+        body{display:block!important;position:static!important;padding:0 0 36px!important}
+        .page-wrap{height:auto!important;min-height:0!important;overflow:visible!important}
+        #all.row{flex:none!important}
+        .site-header{width:100%;background:linear-gradient(105deg,#12334c 0%,#15506a 70%,#087c83 100%);color:#fff;padding:17px max(22px,calc((100% - 1440px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 3px 12px rgba(18,51,76,.14)}
+        .site-brand{display:flex;align-items:center;gap:12px;min-width:0}
+        .site-mark{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;font-size:22px;flex:none}
+        .site-brand strong{display:block;font-size:17px;letter-spacing:.1px}
+        .site-brand small{display:block;font-size:10px;letter-spacing:1.2px;opacity:.78;margin-top:3px}
+        .site-meta{text-align:right;font-size:11px;line-height:1.55;opacity:.9}
+        .browser-strip{width:min(1440px,calc(100% - 40px));margin:16px auto 9px;padding:9px 15px;background:#fff;border:1px solid #d9e0e3;border-radius:9px;color:#68747c;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,.025)}
+        .page-wrap{width:min(1440px,calc(100% - 40px));margin:0 auto}
+        .title-panel{background:#e2f3ed;border:1px solid #9acdbb;border-radius:10px;padding:15px 20px;margin-bottom:12px;color:#165b4b}
+        .title-panel h1{font-size:25px;line-height:1.2;margin:0 0 4px;font-weight:750;letter-spacing:-.3px}
+        .title-panel p{font-size:15px;margin:0;color:#287966}
+        .network-snapshot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 12px}
+        .snapshot-card{background:#fff;border:1px solid #dce6e1;border-radius:10px;padding:10px 13px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(30,63,55,.035);min-width:0}
+        .snapshot-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:16px;flex:none;background:#edf5f1}
+        .snapshot-card:nth-child(2) .snapshot-icon{background:#edf5fb}
+        .snapshot-card:nth-child(3) .snapshot-icon{background:#fff4e8}
+        .snapshot-card:nth-child(4) .snapshot-icon{background:#eef0f5}
+        .snapshot-card small{display:block;font-size:9px;color:#819088;letter-spacing:.3px;font-weight:750;text-transform:uppercase}
+        .snapshot-card strong{display:block;font-size:17px;color:#244d3f;line-height:1.2;margin-top:2px}
+        .snapshot-card em{font-size:9px;color:#8a9690;font-style:normal}
+        .map-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+        .below-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:11px;margin:12px 0 22px}
+        .info-card{background:#fff;border:1px solid #dce6e1;border-radius:10px;padding:13px 15px;box-shadow:0 2px 8px rgba(30,63,55,.035)}
+        .info-card h3{font-size:12px;color:#244d3f;margin:0 0 6px}
+        .info-card p{font-size:10px;line-height:1.55;color:#778780;margin:0}
+        .mode-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+        .mode-chip{border-radius:20px;padding:5px 9px;font-size:9px;font-weight:750;background:#eff5f2;color:#376b57}
+        .mode-chip.mrt{background:#eaf4fb;color:#2376a5}.mode-chip.tj{background:#edf6e9;color:#557f32}.mode-chip.krl{background:#f0f1f4;color:#4f5966}
+        .footer-note{text-align:center;color:#8a9690;font-size:9px;padding:3px 0 18px}
+
+
+        .toolbar-intro{font-size:11px;color:#77858c}
+        .transport-mode-control{display:flex;align-items:center;gap:5px;padding:5px;background:#fff;border:1px solid #dbe4e2;border-radius:10px;box-shadow:0 2px 7px rgba(24,66,55,.05)}
+        .transport-mode-control .mode-label{font-size:10px;font-weight:800;color:#6d7d79;padding:0 6px;white-space:nowrap}
+        .transport-mode-control button{border:0;border-radius:7px;padding:7px 11px;background:#edf4f1;color:#36584e;font-size:10px;font-weight:750;cursor:pointer;white-space:nowrap}
+        .transport-mode-control button:hover{background:#dcece5}
+        .transport-mode-control button.active{background:#176b55;color:#fff}
+        #all.row{position:relative!important;display:block!important;width:100%!important;height:690px!important;min-height:540px!important;margin:0!important;padding:0!important;background:#fff!important;border:1px solid #d8e0df;border-radius:12px;overflow:hidden;box-shadow:0 3px 14px rgba(30,63,55,.045)}
+        #mapWindow.col9{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;min-width:0;overflow:hidden}
+        #map{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:#eaf0ed}
+        #menu.col3{display:none!important}
+        .map-intro{display:none!important}
+        .map-legend{position:absolute;z-index:850;left:14px;bottom:14px;right:auto;top:auto;width:220px;max-width:calc(100% - 28px);padding:13px 14px;background:rgba(255,255,255,.97);border:1px solid #d9e3df;border-radius:10px;box-shadow:0 3px 12px rgba(30,63,55,.10);backdrop-filter:blur(5px)}
+        .map-legend h2{font-size:12px;letter-spacing:.3px;color:#29483e;margin:0 0 7px;font-weight:800}
+        .map-legend .legend-sub{font-size:10px;color:#87938e;margin:0 0 8px}
+        .map-legend .legend-row{display:flex;align-items:center;gap:8px;margin:7px 0;color:#586a63;font-size:11px}
+        .legend-line{width:22px;height:0;border-top:3px solid;border-radius:5px;flex:none}
+        .legend-line.mrt{border-color:#2388c8}.legend-line.tj{border-color:#6c9d39}.legend-line.krl{border-color:#888}
+        .legend-dot{width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #71847a;flex:none}
+        .legend-dot.mrt{background:#2388c8}.legend-dot.tj{background:#6c9d39}.legend-dot.krl{background:#d79b48}
+        .map-legend .legend-note{font-size:9px;color:#87938e;line-height:1.45;margin-top:8px;padding-top:8px;border-top:1px solid #edf0ee}
+        .leaflet-container{font:11px "Segoe UI",Arial,sans-serif}
+        .leaflet-popup-content-wrapper{border-radius:9px;box-shadow:0 4px 16px rgba(25,55,45,.16)}
+        .leaflet-popup-content{margin:11px 13px;line-height:1.5;max-height:260px;overflow:auto}
+        .leaflet-control-layers,.leaflet-control-zoom,.leaflet-control-measure,.leaflet-photon{border:1px solid #d9e2de!important;border-radius:8px!important;box-shadow:0 2px 9px rgba(25,55,45,.12)!important;overflow:hidden}
+        .leaflet-control-layers{background:rgba(255,255,255,.97)!important;padding:4px!important}
+        .leaflet-control-layers-expanded{padding:9px 11px!important;max-height:55vh;overflow:auto}
+        .leaflet-control-layers-list{font-size:11px;line-height:1.55}
+        .leaflet-bar a{color:#285b4b!important}
+        .leaflet-control-scale{margin:0 14px 12px 14px!important}
+        .leaflet-control-scale-line{border:2px solid #44554f!important;border-top:0!important;background:rgba(255,255,255,.9)!important;color:#44554f!important;font-weight:700}
+        .leaflet-control-attribution{font-size:9px!important}
+        .leaflet-control-zoom{position:absolute!important;top:12px;left:12px}
+        .leaflet-photon{position:absolute!important;top:12px;left:68px;max-width:245px;background:#fff!important}
+        .leaflet-photon input{width:205px!important;max-width:calc(100vw - 120px)!important;border:0!important;border-radius:7px!important;padding:8px 10px!important}
+
+        .transit-glyph{display:block;width:20px;height:20px;line-height:20px;text-align:center;font-size:17px;font-weight:900;background:transparent;border:0;border-radius:0;filter:drop-shadow(0 1px 1px rgba(255,255,255,.95));}
+        .transit-glyph i{font-style:normal}
+        .transit-glyph.mrt{color:#087fb8}
+        .transit-glyph.tj{color:#e47b22}
+        .transit-glyph.krl{color:#263746}
+        .leaflet-marker-icon.transit-div-marker{background:transparent!important;border:0!important}
+
+.locate-control{margin:58px 0 0 12px!important}
+.locate-control button{height:34px;min-width:112px;padding:0 10px;border:1px solid #d9e2de;border-radius:8px;background:#fff;color:#285b4b;font:700 10px 'Segoe UI',Arial,sans-serif;box-shadow:0 2px 9px rgba(25,55,45,.12);cursor:pointer}
+.locate-control button:hover{background:#eef7f2}
+.locate-control button:disabled{opacity:.65;cursor:wait}
+        .leaflet-control-measure{position:absolute!important;top:12px;left:326px;background:#fff!important}
+        .leaflet-control-measure-toggle{display:block!important;width:70px!important;height:34px!important;line-height:34px!important;text-align:center!important;color:#36584e!important;background:#fff!important;text-decoration:none!important}
+        .leaflet-control-measure-toggle:after{content:"Ukur";font-family:"Segoe UI",Arial,sans-serif;font-size:11px;font-weight:700}
+        .leaflet-control-measure-toggle.fas{font-size:0!important}
+        .leaflet-control-measure-toggle.fas:after{font-size:11px}
+        .transport-layers-control{position:absolute!important;top:12px;right:12px;z-index:1000}
+        .transport-layers-control .leaflet-control-layers-expanded{min-width:190px}
+        .basemap-control{position:absolute!important;right:12px;bottom:12px;z-index:1000}
+        @media(max-width:650px){.transport-layers-control{top:104px;right:8px}.basemap-control{right:8px;bottom:8px}}
+        @media(max-width:650px){
+          .browser-strip,.page-wrap{width:calc(100% - 20px)}
+          .browser-strip{margin-top:10px;font-size:12px}
+          .site-header{padding:12px 16px}
+          .site-brand strong{font-size:14px}
+          .site-meta{font-size:9px}
+          .browser-strip,.page-wrap{width:calc(100% - 22px)}
+          .network-snapshot{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+          .snapshot-card{padding:8px}
+          .snapshot-card strong{font-size:15px}
+          .below-grid{grid-template-columns:1fr}
+          .title-panel{padding:13px 15px}
+          .title-panel h1{font-size:21px}
+          .title-panel p{font-size:13px}
+          .map-toolbar{align-items:flex-start}
+
+          .transport-mode-control{width:100%;justify-content:center;gap:3px}
+          .transport-mode-control .mode-label{display:none}
+          .transport-mode-control button{padding:7px 8px;font-size:9px}
+          #all.row{height:72vh!important;min-height:500px!important}
+          .map-legend{left:8px;bottom:8px;width:185px;padding:10px 11px}
+          .map-legend{width:185px;padding:10px 11px;right:8px;bottom:8px}
+          .leaflet-photon{left:61px;max-width:calc(100% - 130px)}
+          .leaflet-photon input{width:150px!important}
+          .leaflet-control-measure{left:auto;right:12px;top:58px}
+        }
+        
+
+        /* Kontrol peta: panel layer kanan atas */
+        .transport-layers-control {
+            position: absolute !important;
+            top: 12px !important;
+            right: 12px !important;
+            z-index: 1000 !important;
+            width: 228px !important;
+            min-width: 228px !important;
+            max-width: min(228px, calc(100vw - 28px)) !important;
+            box-sizing: border-box !important;
+            padding: 12px 13px !important;
+            background: rgba(255,255,255,.97) !important;
+            border: 1px solid #e3e9e6 !important;
+            border-radius: 15px !important;
+            box-shadow: 0 4px 18px rgba(31,58,49,.15) !important;
+            overflow: visible !important;
+        }
+        .transport-layers-control:before {
+            content: "DAFTAR LAYER";
+            display: block;
+            margin: 0 0 8px;
+            padding: 0 0 8px;
+            border-bottom: 1px solid #edf1ee;
+            color: #29483e;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .45px;
+        }
+        .transport-layers-control .leaflet-control-layers-toggle {
+            position: absolute !important;
+            top: 8px !important;
+            right: 8px !important;
+            width: 27px !important;
+            height: 27px !important;
+            border: 0 !important;
+            border-radius: 7px !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+        }
+        .transport-layers-control.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+            top: 7px !important;
+            right: 7px !important;
+        }
+        .transport-layers-control .leaflet-control-layers-list {
+            width: 100% !important;
+            max-height: min(58vh, 430px) !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            box-sizing: border-box !important;
+            font-size: 12px !important;
+            line-height: 1.45 !important;
+        }
+        .transport-layers-control .leaflet-control-layers-list label {
+            display: flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            width: 100% !important;
+            min-height: 24px !important;
+            padding: 2px 0 !important;
+            box-sizing: border-box !important;
+            color: #4b5c55 !important;
+            white-space: nowrap !important;
+        }
+        .transport-layers-control .leaflet-control-layers-list label span {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 5px !important;
+            min-width: 0 !important;
+        }
+        .transport-layers-control .leaflet-control-layers-list input {
+            flex: 0 0 auto !important;
+            margin: 0 2px 0 0 !important;
+        }
+        .transport-layers-control .leaflet-control-layers-list img {
+            width: 17px !important;
+            height: 17px !important;
+            object-fit: contain !important;
+            flex: 0 0 auto !important;
+        }
+        .transport-layers-control .leaflet-control-layers-separator {
+            margin: 6px 0 !important;
+            border-top: 1px solid #edf1ee !important;
+        }
+
+        /* Kontrol kiri atas: zoom, fullscreen, pencarian, dan lokasi */
+        .leaflet-top.leaflet-left .leaflet-control {
+            margin-left: 12px !important;
+        }
+        .leaflet-control-zoom {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            margin-top: 12px !important;
+            border: 1px solid #e0e7e3 !important;
+            border-radius: 11px !important;
+            overflow: hidden !important;
+            background: rgba(255,255,255,.97) !important;
+            box-shadow: 0 3px 12px rgba(31,58,49,.14) !important;
+        }
+        .leaflet-control-zoom a {
+            width: 36px !important;
+            height: 36px !important;
+            line-height: 35px !important;
+            border: 0 !important;
+            background: transparent !important;
+            color: #234d40 !important;
+            font-size: 21px !important;
+        }
+        .leaflet-control-zoom a + a {
+            border-top: 1px solid #edf1ee !important;
+        }
+        .leaflet-control-zoom a:hover,
+        .leaflet-control-fullscreen a:hover,
+        .leaflet-control-zoom-fullscreen a:hover {
+            background: #edf6f1 !important;
+        }
+        .leaflet-control-fullscreen,
+        .leaflet-control-zoom-fullscreen,
+        .leaflet-control-easyPrint,
+        .leaflet-control-search {
+            border: 1px solid #e0e7e3 !important;
+            border-radius: 10px !important;
+            background: rgba(255,255,255,.97) !important;
+            box-shadow: 0 3px 12px rgba(31,58,49,.13) !important;
+            overflow: hidden !important;
+        }
+        .leaflet-control-fullscreen a,
+        .leaflet-control-zoom-fullscreen a,
+        .leaflet-control-easyPrint a {
+            width: 36px !important;
+            height: 36px !important;
+            line-height: 36px !important;
+            border: 0 !important;
+            background-color: transparent !important;
+        }
+        .leaflet-photon {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            margin-top: 7px !important;
+            max-width: 250px !important;
+            border: 1px solid #e0e7e3 !important;
+            border-radius: 10px !important;
+            background: rgba(255,255,255,.97) !important;
+            box-shadow: 0 3px 12px rgba(31,58,49,.13) !important;
+            overflow: visible !important;
+        }
+        .leaflet-photon #gcd-button-control {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 36px !important;
+            height: 36px !important;
+            min-width: 36px !important;
+            color: #234d40 !important;
+            cursor: pointer !important;
+        }
+        .leaflet-photon input {
+            box-sizing: border-box !important;
+            width: 205px !important;
+            max-width: calc(100vw - 100px) !important;
+            padding: 9px 10px !important;
+            border: 0 !important;
+            border-radius: 8px !important;
+            outline: none !important;
+        }
+        .locate-control {
+            margin: 7px 0 0 12px !important;
+        }
+        .locate-control button {
+            min-width: 112px !important;
+            height: 36px !important;
+            border: 1px solid #e0e7e3 !important;
+            border-radius: 10px !important;
+            background: rgba(255,255,255,.97) !important;
+            color: #285b4b !important;
+            box-shadow: 0 3px 12px rgba(31,58,49,.13) !important;
+            font-size: 10px !important;
+        }
+
+        /* Kontrol kanan bawah: pemilih basemap berbentuk tombol kartu */
+        .basemap-control {
+            position: absolute !important;
+            right: 12px !important;
+            bottom: 12px !important;
+            z-index: 1000 !important;
+            border: 1px solid #e0e7e3 !important;
+            border-radius: 12px !important;
+            background: rgba(255,255,255,.97) !important;
+            box-shadow: 0 3px 14px rgba(31,58,49,.16) !important;
+            overflow: hidden !important;
+        }
+        .basemap-control .leaflet-control-layers-toggle {
+            display: block !important;
+            width: 42px !important;
+            height: 42px !important;
+            border: 0 !important;
+            border-radius: 11px !important;
+            background-color: transparent !important;
+        }
+        .basemap-control.leaflet-control-layers-expanded {
+            width: auto !important;
+            min-width: 190px !important;
+            max-width: 230px !important;
+            padding: 10px 12px !important;
+            border-radius: 12px !important;
+        }
+        .basemap-control .leaflet-control-layers-list {
+            font-size: 11px !important;
+            line-height: 1.6 !important;
+        }
+        .basemap-control .leaflet-control-layers-list label {
+            display: block !important;
+            padding: 3px 0 !important;
+            white-space: nowrap !important;
+        }
+        .basemap-control .leaflet-control-layers-separator {
+            display: none !important;
+        }
+
+        @media (max-width: 650px) {
+            .transport-layers-control {
+                top: 10px !important;
+                right: 8px !important;
+                width: 210px !important;
+                min-width: 210px !important;
+                max-width: calc(100vw - 20px) !important;
+            }
+            .leaflet-top.leaflet-left .leaflet-control {
+                margin-left: 8px !important;
+            }
+            .leaflet-control-zoom {
+                margin-top: 10px !important;
+            }
+            .leaflet-photon input {
+                width: 155px !important;
+            }
+            .basemap-control {
+                right: 8px !important;
+                bottom: 8px !important;
+            }
+        }
+
+
+        /* Susunan kontrol kiri atas: Zoom -> Ukur -> Cari -> Lokasi Anda */
+        .leaflet-top.leaflet-left {
+            top: 0 !important;
+            left: 0 !important;
+        }
+        .leaflet-top.leaflet-left > .leaflet-control {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            float: none !important;
+            clear: both !important;
+            margin: 8px 0 0 12px !important;
+        }
+        .leaflet-top.leaflet-left > .leaflet-control-zoom {
+            margin-top: 12px !important;
+            margin-bottom: 0 !important;
+            overflow: hidden !important;
+        }
+        .leaflet-top.leaflet-left > .leaflet-control-measure {
+            display: block !important;
+            width: 72px !important;
+            height: 36px !important;
+            margin-top: 7px !important;
+            margin-bottom: 0 !important;
+            padding: 0 !important;
+            background: rgba(255,255,255,.98) !important;
+            border: 1px solid #dfe7e2 !important;
+            border-radius: 10px !important;
+            box-shadow: 0 3px 12px rgba(31,58,49,.13) !important;
+        }
+        .leaflet-top.leaflet-left .leaflet-control-measure-toggle {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 70px !important;
+            height: 34px !important;
+            line-height: 1 !important;
+            padding: 0 !important;
+            color: #285b4b !important;
+            background: transparent !important;
+            border: 0 !important;
+            border-radius: 9px !important;
+            font-family: "Segoe UI", Arial, sans-serif !important;
+            font-size: 11px !important;
+            font-weight: 750 !important;
+            text-decoration: none !important;
+        }
+        .leaflet-top.leaflet-left .leaflet-control-measure-toggle:after {
+            content: none !important;
+            display: none !important;
+        }
+        .leaflet-top.leaflet-left > .leaflet-photon {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            display: flex !important;
+            align-items: center !important;
+            width: 42px !important;
+            min-width: 42px !important;
+            max-width: min(250px, calc(100vw - 90px)) !important;
+            min-height: 36px !important;
+            margin-top: 7px !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            background: rgba(255,255,255,.98) !important;
+            border: 1px solid #dfe7e2 !important;
+            border-radius: 10px !important;
+            box-shadow: 0 3px 12px rgba(31,58,49,.13) !important;
+        }
+        .leaflet-top.leaflet-left .leaflet-photon #gcd-button-control {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex: 0 0 40px !important;
+            width: 40px !important;
+            min-width: 40px !important;
+            height: 36px !important;
+            color: #285b4b !important;
+            background: transparent !important;
+            border: 0 !important;
+            cursor: pointer !important;
+        }
+        .leaflet-top.leaflet-left .leaflet-photon input {
+            display: none;
+            width: 195px !important;
+            max-width: calc(100vw - 145px) !important;
+            height: 34px !important;
+            margin: 0 !important;
+            padding: 7px 9px !important;
+            border: 0 !important;
+            outline: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            font-size: 11px !important;
+        }
+        .leaflet-top.leaflet-left > .leaflet-control.locate-control {
+            margin-top: 7px !important;
+            margin-left: 12px !important;
+        }
+        .leaflet-top.leaflet-left .locate-control button {
+            height: 36px !important;
+            min-width: 112px !important;
+            padding: 0 10px !important;
+            border: 1px solid #dfe7e2 !important;
+            border-radius: 10px !important;
+            background: rgba(255,255,255,.98) !important;
+            color: #285b4b !important;
+            box-shadow: 0 3px 12px rgba(31,58,49,.13) !important;
+            font: 750 10px "Segoe UI", Arial, sans-serif !important;
+        }
+        @media (max-width: 650px) {
+            .leaflet-top.leaflet-left > .leaflet-control {
+                margin-left: 8px !important;
+            }
+            .leaflet-top.leaflet-left > .leaflet-control-zoom {
+                margin-top: 10px !important;
+            }
+            .leaflet-top.leaflet-left .leaflet-photon input {
+                width: 155px !important;
+                max-width: calc(100vw - 125px) !important;
+            }
+            .leaflet-top.leaflet-left > .leaflet-control.locate-control {
+                margin-left: 8px !important;
+            }
+        }
+
+
+        /* FINAL: kontrol kiri tersusun satu kolom */
+        .leaflet-top.leaflet-left {
+            top: 0 !important;
+            left: 0 !important;
+        }
+        .leaflet-top.leaflet-left > .leaflet-control {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            float: none !important;
+            clear: both !important;
+            margin: 8px 0 0 12px !important;
+        }
+        .leaflet-top.leaflet-left > .leaflet-control-zoom {
+            margin-top: 12px !important;
+            margin-bottom: 0 !important;
+            overflow: hidden !important;
+        }
+        /* Tombol ukur berupa ikon penggaris, satu kotak seperti kontrol zoom */
+        .leaflet-top.leaflet-left > .leaflet-control-measure {
+            display: block !important;
+            position: relative !important;
+            width: 36px !important;
+            height: 36px !important;
+            margin: 8px 0 0 12px !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            background: rgba(255,255,255,.98) !important;
+            border: 1px solid #dfe7e2 !important;
+            border-radius: 9px !important;
+            box-shadow: 0 3px 12px rgba(31,58,49,.13) !important;
+        }
+        .leaflet-top.leaflet-left .leaflet-control-measure-toggle {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 34px !important;
+            height: 34px !important;
+            line-height: 1 !important;
+            padding: 0 !important;
+            color: #285b4b !important;
+            background: transparent !important;
+            border: 0 !important;
+            border-radius: 8px !important;
+            text-decoration: none !important;
+            font-size: 17px !important;
+        }
+        .leaflet-top.leaflet-left .leaflet-control-measure-toggle i {
+            display: inline-block !important;
+            font-size: 16px !important;
+            line-height: 1 !important;
+        }
+        .leaflet-top.leaflet-left .leaflet-control-measure-toggle:after {
+            content: none !important;
+            display: none !important;
+        }
+        /* Pencarian: ikon kaca pembesar dalam kotak; input muncul saat ikon ditekan */
+        .leaflet-top.leaflet-left > .leaflet-photon {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            display: flex !important;
+            align-items: center !important;
+            width: 42px !important;
+            min-width: 42px !important;
+            max-width: min(250px, calc(100vw - 90px)) !important;
+            min-height: 36px !important;
+            margin: 8px 0 0 12px !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            background: rgba(255,255,255,.98) !important;
+            border: 1px solid #dfe7e2 !important;
+            border-radius: 9px !important;
+            box-shadow: 0 3px 12px rgba(31,58,49,.13) !important;
+        }
+        .leaflet-top.leaflet-left .leaflet-photon #gcd-button-control {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex: 0 0 40px !important;
+            width: 40px !important;
+            min-width: 40px !important;
+            height: 36px !important;
+            color: #285b4b !important;
+            background: transparent !important;
+            border: 0 !important;
+            cursor: pointer !important;
+        }
+        .leaflet-top.leaflet-left .leaflet-photon input {
+            display: none;
+            width: 195px !important;
+            max-width: calc(100vw - 145px) !important;
+            height: 34px !important;
+            margin: 0 !important;
+            padding: 7px 9px !important;
+            border: 0 !important;
+            outline: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            font-size: 11px !important;
+        }
+        /* Lokasi Anda berada di bawah kontrol pencarian */
+        .leaflet-top.leaflet-left > .leaflet-control.locate-control {
+            position: relative !important;
+            margin: 8px 0 0 12px !important;
+        }
+        .leaflet-top.leaflet-left .locate-control button {
+            height: 36px !important;
+            min-width: 112px !important;
+            padding: 0 10px !important;
+            border: 1px solid #dfe7e2 !important;
+            border-radius: 9px !important;
+            background: rgba(255,255,255,.98) !important;
+            color: #285b4b !important;
+            box-shadow: 0 3px 12px rgba(31,58,49,.13) !important;
+            font: 750 10px "Segoe UI", Arial, sans-serif !important;
+        }
+        /* Posisi panel layer dan basemap tetap di kanan atas dan kanan bawah */
+        .transport-layers-control {
+            position: absolute !important;
+            top: 12px !important;
+            right: 12px !important;
+            left: auto !important;
+            bottom: auto !important;
+            z-index: 1000 !important;
+        }
+        .basemap-control {
+            position: absolute !important;
+            right: 12px !important;
+            bottom: 12px !important;
+            top: auto !important;
+            left: auto !important;
+            z-index: 1000 !important;
+        }
+        @media (max-width: 650px) {
+            .leaflet-top.leaflet-left > .leaflet-control {
+                margin-left: 8px !important;
+            }
+            .leaflet-top.leaflet-left > .leaflet-control-zoom {
+                margin-top: 10px !important;
+            }
+            .leaflet-top.leaflet-left > .leaflet-control-measure,
+            .leaflet-top.leaflet-left > .leaflet-photon,
+            .leaflet-top.leaflet-left > .leaflet-control.locate-control {
+                margin-left: 8px !important;
+            }
+            .leaflet-top.leaflet-left .leaflet-photon input {
+                width: 155px !important;
+                max-width: calc(100vw - 125px) !important;
+            }
+            .transport-layers-control {
+                top: 12px !important;
+                right: 8px !important;
+            }
+            .basemap-control {
+                right: 8px !important;
+                bottom: 8px !important;
+            }
+        }
+
+
+        /* REVISI 9: daftar layer ringkas saat tertutup, otomatis melebar saat dibuka */
+        .transport-layers-control {
+            box-sizing: border-box !important;
+            width: 44px !important;
+            min-width: 44px !important;
+            max-width: 44px !important;
+            height: 44px !important;
+            min-height: 44px !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            border-radius: 13px !important;
+            transition: width .18s ease, height .18s ease, padding .18s ease !important;
+        }
+        .transport-layers-control:before {
+            display: none !important;
+            content: none !important;
+        }
+        .transport-layers-control:not(.leaflet-control-layers-expanded) {
+            width: 44px !important;
+            min-width: 44px !important;
+            max-width: 44px !important;
+            height: 44px !important;
+            padding: 0 !important;
+        }
+        .transport-layers-control:not(.leaflet-control-layers-expanded) .leaflet-control-layers-toggle {
+            display: block !important;
+            position: relative !important;
+            top: auto !important;
+            right: auto !important;
+            width: 42px !important;
+            height: 42px !important;
+            margin: 0 !important;
+        }
+        .transport-layers-control.leaflet-control-layers-expanded {
+            display: block !important;
+            width: max-content !important;
+            min-width: 0 !important;
+            max-width: min(290px, calc(100vw - 24px)) !important;
+            height: auto !important;
+            min-height: 0 !important;
+            padding: 12px 14px !important;
+            overflow: visible !important;
+            border-radius: 14px !important;
+        }
+        .transport-layers-control.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+            display: block !important;
+            position: absolute !important;
+            top: 6px !important;
+            right: 6px !important;
+            width: 28px !important;
+            height: 28px !important;
+            margin: 0 !important;
+        }
+        .transport-layers-control.leaflet-control-layers-expanded .leaflet-control-layers-list {
+            display: block !important;
+            width: max-content !important;
+            min-width: 0 !important;
+            max-width: calc(100vw - 56px) !important;
+            max-height: min(62vh, 460px) !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow-x: auto !important;
+            overflow-y: auto !important;
+            white-space: nowrap !important;
+        }
+        .transport-layers-control.leaflet-control-layers-expanded .leaflet-control-layers-list label {
+            width: max-content !important;
+            min-width: 0 !important;
+            padding-right: 8px !important;
+        }
+        .transport-layers-control.leaflet-control-layers-expanded .leaflet-control-layers-list label span {
+            white-space: nowrap !important;
+        }
+
+        /* Zoom kembali menjadi kotak kecil seperti kontrol Leaflet standar */
+        .leaflet-top.leaflet-left > .leaflet-control-zoom,
+        .leaflet-top.leaflet-left .leaflet-control-zoom {
+            display: table !important;
+            width: 38px !important;
+            min-width: 38px !important;
+            max-width: 38px !important;
+            height: auto !important;
+            padding: 0 !important;
+            border-radius: 10px !important;
+        }
+        .leaflet-top.leaflet-left .leaflet-control-zoom a {
+            display: block !important;
+            box-sizing: border-box !important;
+            width: 36px !important;
+            min-width: 36px !important;
+            max-width: 36px !important;
+            height: 36px !important;
+            line-height: 35px !important;
+            padding: 0 !important;
+        }
+        @media (max-width: 650px) {
+            .transport-layers-control.leaflet-control-layers-expanded {
+                max-width: calc(100vw - 20px) !important;
+            }
+            .transport-layers-control.leaflet-control-layers-expanded .leaflet-control-layers-list {
+                max-width: calc(100vw - 48px) !important;
+            }
+        }
+
+</style>
+        <title>Transportasi Umum Jakarta</title>
+    </head>
+    <body>
+        <header class="site-header">
+          <div class="site-brand"><div class="site-mark">🚉</div><div><strong>Transportasi Umum Jakarta</strong><small>INTERACTIVE PUBLIC TRANSPORT MAP</small></div></div>
+          <div class="site-meta"><strong>JAKARTA, INDONESIA</strong><br>Eksplorasi jaringan MRT · TransJakarta · KRL</div>
+        </header>
+        <div class="browser-strip">Beranda &nbsp; / &nbsp; Peta transportasi umum Jakarta</div>
+        <main class="page-wrap">
+          <section class="title-panel">
+            <h1>Peta transportasi umum Jakarta</h1>
+            <p>Sebaran stasiun KRL, MRT, dan halte TransJakarta</p>
+          </section>
+          <section class="network-snapshot" aria-label="Ringkasan jaringan transportasi">
+            <div class="snapshot-card"><div class="snapshot-icon">🚇</div><div><small>Stasiun MRT</small><strong id="count-mrt">—</strong><em>Titik layanan</em></div></div>
+            <div class="snapshot-card"><div class="snapshot-icon">🚌</div><div><small>Halte TransJakarta</small><strong id="count-tj">—</strong><em>Titik layanan</em></div></div>
+            <div class="snapshot-card"><div class="snapshot-icon">🚆</div><div><small>Stasiun KRL</small><strong id="count-krl">—</strong><em>Titik layanan</em></div></div>
+            <div class="snapshot-card"><div class="snapshot-icon">🗺️</div><div><small>Total titik layanan</small><strong id="count-total">—</strong><em>MRT + TJ + KRL</em></div></div>
+          </section>
+          <section class="map-toolbar">
+            <div class="toolbar-intro">Jelajahi jaringan dan titik layanan transportasi umum Jakarta.</div>
+            <div id="mode-control-placeholder"></div>
+          </section>
+          <div id="map"></div>
+          <section class="below-grid">
+            <article class="info-card">
+              <h3>Jelajahi tiga moda dalam satu peta</h3>
+              <p>Gunakan filter untuk menampilkan jaringan tertentu. Aktifkan layer melalui panel kanan atas, klik titik atau garis untuk membaca atribut, dan gunakan alat ukur untuk melihat jarak pada peta.</p>
+              <div class="mode-chips"><span class="mode-chip mrt">MRT Jakarta</span><span class="mode-chip tj">TransJakarta</span><span class="mode-chip krl">KRL Commuter Line</span></div>
+            </article>
+            <article class="info-card">
+              <h3>Informasi penggunaan peta</h3>
+              <p>Klik simbol stasiun atau halte untuk melihat informasi atribut. Gunakan filter moda di atas peta untuk menampilkan MRT, TransJakarta, atau KRL secara terpisah. Tombol Lokasi Anda akan memusatkan peta pada posisi perangkat setelah izin lokasi diberikan.</p>
+            </article>
+          </section>
+          <div class="footer-note">Peta tematik transportasi umum Jakarta · Data jaringan mengikuti layer pada proyek QGIS · Peta dasar dan layanan eksternal memerlukan koneksi internet.</div>
+        </main>
+        <script src="js/qgis2web_expressions.js"></script>
+        <script src="js/leaflet.js"></script>
+        <script src="js/L.Control.Layers.Tree.min.js"></script>
+        <script src="js/multi-style-layer.js"></script>
+        <script src="js/leaflet.rotatedMarker.js"></script>
+        <script src="js/leaflet.pattern.js"></script>
+        <script src="js/leaflet-hash.js"></script>
+        <script src="js/Autolinker.min.js"></script>
+        <script src="js/rbush.min.js"></script>
+        <script src="js/labelgun.min.js"></script>
+        <script src="js/labels.js"></script>
+        <script src="js/leaflet.photon.js"></script>
+        <script src="js/leaflet-measure.js"></script>
+        <script src="js/tailDT.js"></script>
+<script src="js/nouislider.min.js"></script>
+<script src="js/wNumb.js"></script>
+        <script src="data/Jakarta_1.js"></script>
+        <script src="data/Rel_Kereta_2.js"></script>
+        <script src="data/StasiunKRL_3.js"></script>
+        <script src="data/JalurTransjakarta_4.js"></script>
+        <script src="data/HalteTransjakarta_5.js"></script>
+        <script src="data/RelMRT_6.js"></script>
+        <script src="data/StasiunMRT_7.js"></script>
+        <script>
+        var highlightLayer;
+        function highlightFeature(e) {
+            highlightLayer = e.target;
+
+            if (e.target.feature.geometry.type === 'LineString' || e.target.feature.geometry.type === 'MultiLineString') {
+              highlightLayer.setStyle({
+                color: 'rgba(255, 255, 0, 1.00)',
+              });
+            } else {
+              highlightLayer.setStyle({
+                fillColor: 'rgba(255, 255, 0, 1.00)',
+                fillOpacity: 1
+              });
+            }
+        }
+        var map = L.map('map', {
+            zoomControl:false, maxZoom:28, minZoom:1
+        }).fitBounds([[-6.385915890571381,106.66718499563179],[-6.058608898668482,107.044597747562]]);
+        var hash = new L.Hash(map);
+        map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
+        // remove popup's row if "visible-with-data"
+        function removeEmptyRowsFromPopupContent(content, feature) {
+         var tempDiv = document.createElement('div');
+         tempDiv.innerHTML = content;
+         var rows = tempDiv.querySelectorAll('tr');
+         for (var i = 0; i < rows.length; i++) {
+             var td = rows[i].querySelector('td.visible-with-data');
+             var key = td ? td.id : '';
+             if (td && td.classList.contains('visible-with-data') && feature.properties[key] == null) {
+                 rows[i].parentNode.removeChild(rows[i]);
+             }
+         }
+         return tempDiv.innerHTML;
+        }
+        // modify popup if contains media
+        function addClassToPopupIfMedia(content, popup) {
+            var tempDiv = document.createElement('div');
+            tempDiv.innerHTML = content;
+            var imgTd = tempDiv.querySelector('td img');
+            if (imgTd) {
+                var src = imgTd.getAttribute('src');
+                if (/\.(jpg|jpeg|png|gif|bmp|webp|avif)$/i.test(src)) {
+                    popup._contentNode.classList.add('media');
+                    var img = popup._contentNode.querySelector('td img');
+                    if (img) {
+                        // If already loaded (cache), update immediately
+                        if (img.complete && img.naturalHeight > 0) {
+                            popup.update();
+                        } else {
+                            img.addEventListener('load', function() {
+                                popup.update();
+                            });
+                            img.addEventListener('error', function() {
+                                popup.update();
+                            });
+                        }
+                    }
+                } else if (/\.(mp3|wav|ogg|aac)$/i.test(src)) {
+                    var audio = document.createElement('audio');
+                    audio.controls = true;
+                    audio.src = src;
+                    imgTd.parentNode.replaceChild(audio, imgTd);
+                    popup._contentNode.classList.add('media');
+                    setTimeout(function() {
+                        popup.setContent(tempDiv.innerHTML);
+                        popup.update();
+                    }, 10);
+                } else if (/\.(mp4|webm|ogg|mov)$/i.test(src)) {
+                    var video = document.createElement('video');
+                    video.controls = true;
+                    video.src = src;
+                    video.style.width = "400px";
+                    video.style.height = "300px";
+                    video.style.maxHeight = "60vh";
+                    video.style.maxWidth = "60vw";
+                    imgTd.parentNode.replaceChild(video, imgTd);
+                    popup._contentNode.classList.add('media');
+                    // Aggiorna il popup quando il video carica i metadati
+                    video.addEventListener('loadedmetadata', function() {
+                        popup.update();
+                    });
+                    setTimeout(function() {
+                        popup.setContent(tempDiv.innerHTML);
+                        popup.update();
+                    }, 10);
+                } else {
+                    popup._contentNode.classList.remove('media');
+                }
+            } else {
+                popup._contentNode.classList.remove('media');
+            }
+        }
+        var zoomControl = L.control.zoom({
+            position: 'topleft'
+        }).addTo(map);
+        var measureControl = new L.Control.Measure({
+            position: 'topleft',
+            primaryLengthUnit: 'meters',
+            secondaryLengthUnit: 'kilometers',
+            primaryAreaUnit: 'sqmeters',
+            secondaryAreaUnit: 'hectares'
+        });
+        measureControl.addTo(map);
+        var measureToggle = document.getElementsByClassName('leaflet-control-measure-toggle')[0];
+        measureToggle.innerHTML = '<i class="fas fa-ruler" aria-hidden="true"></i>';
+        measureToggle.classList.remove('fa-ruler');
+        var bounds_group = new L.featureGroup([]);
+        function setBounds() {
+        }
+        map.createPane('pane_ESRITopo_0');
+        map.getPane('pane_ESRITopo_0').style.zIndex = 400;
+        var layer_ESRITopo_0 = L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+            pane: 'pane_ESRITopo_0',
+            opacity: 1.0,
+            attribution: '',
+            minZoom: 1,
+            maxZoom: 28,
+            minNativeZoom: 0,
+            maxNativeZoom: 20
+        });
+        layer_ESRITopo_0;
+        map.addLayer(layer_ESRITopo_0);
+        function pop_Jakarta_1(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td class="visible-with-data" id="WADMKK" colspan="2"><strong>WADMKK</strong><br />' + (feature.properties['WADMKK'] !== null ? autolinker.link(String(feature.properties['WADMKK']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">LUASWH</th>\
+                        <td class="visible-with-data" id="LUASWH">' + (feature.properties['LUASWH'] !== null ? autolinker.link(String(feature.properties['LUASWH']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Jakarta_1_0() {
+            return {
+                pane: 'pane_Jakarta_1',
+                opacity: 1,
+                color: 'rgba(52,58,64,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,255,255,0.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Jakarta_1');
+        map.getPane('pane_Jakarta_1').style.zIndex = 401;
+        map.getPane('pane_Jakarta_1').style['mix-blend-mode'] = 'normal';
+        var layer_Jakarta_1 = new L.geoJson(json_Jakarta_1, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Jakarta_1',
+            layerName: 'layer_Jakarta_1',
+            pane: 'pane_Jakarta_1',
+            onEachFeature: pop_Jakarta_1,
+            style: style_Jakarta_1_0,
+        });
+        bounds_group.addLayer(layer_Jakarta_1);
+        map.addLayer(layer_Jakarta_1);
+        function pop_Rel_Kereta_2(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td class="visible-with-data" id="NAMOBJ" colspan="2"><strong>NAMOBJ</strong><br />' + (feature.properties['NAMOBJ'] !== null ? autolinker.link(String(feature.properties['NAMOBJ']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">REMARK</th>\
+                        <td class="visible-with-data" id="REMARK">' + (feature.properties['REMARK'] !== null ? autolinker.link(String(feature.properties['REMARK']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">METADATA</th>\
+                        <td class="visible-with-data" id="METADATA">' + (feature.properties['METADATA'] !== null ? autolinker.link(String(feature.properties['METADATA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">JMLREL</th>\
+                        <td class="visible-with-data" id="JMLREL">' + (feature.properties['JMLREL'] !== null ? autolinker.link(String(feature.properties['JMLREL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">KLSREL</th>\
+                        <td class="visible-with-data" id="KLSREL">' + (feature.properties['KLSREL'] !== null ? autolinker.link(String(feature.properties['KLSREL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">TIPREL</th>\
+                        <td class="visible-with-data" id="TIPREL">' + (feature.properties['TIPREL'] !== null ? autolinker.link(String(feature.properties['TIPREL']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Rel_Kereta_2_0() {
+            return {
+                pane: 'pane_Rel_Kereta_2',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'round',
+                lineJoin: 'round',
+                weight: 2.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+        }
+        function style_Rel_Kereta_2_1() {
+            return {
+                pane: 'pane_Rel_Kereta_2',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Rel_Kereta_2');
+        map.getPane('pane_Rel_Kereta_2').style.zIndex = 402;
+        map.getPane('pane_Rel_Kereta_2').style['mix-blend-mode'] = 'normal';
+        var layer_Rel_Kereta_2 = new L.geoJson.multiStyle(json_Rel_Kereta_2, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Rel_Kereta_2',
+            layerName: 'layer_Rel_Kereta_2',
+            pane: 'pane_Rel_Kereta_2',
+            onEachFeature: pop_Rel_Kereta_2,
+            styles: [style_Rel_Kereta_2_0,style_Rel_Kereta_2_1,]
+        });
+        bounds_group.addLayer(layer_Rel_Kereta_2);
+        map.addLayer(layer_Rel_Kereta_2);
+        function pop_StasiunKRL_3(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td class="visible-with-data" id="NAMOBJ" colspan="2"><strong>Nama Objek</strong><br />' + (feature.properties['NAMOBJ'] !== null ? autolinker.link(String(feature.properties['NAMOBJ']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="REMARK" colspan="2"><strong>CATATAN</strong><br />' + (feature.properties['REMARK'] !== null ? autolinker.link(String(feature.properties['REMARK']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Kelas Stasiun Kereta</th>\
+                        <td class="visible-with-data" id="KLSSTA">' + (feature.properties['KLSSTA'] !== null ? autolinker.link(String(feature.properties['KLSSTA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Kuantitas Lajur</th>\
+                        <td class="visible-with-data" id="LINSTA">' + (feature.properties['LINSTA'] !== null ? autolinker.link(String(feature.properties['LINSTA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Wilayah Efektif Stasiun Kereta</th>\
+                        <td class="visible-with-data" id="WILSTA">' + (feature.properties['WILSTA'] !== null ? autolinker.link(String(feature.properties['WILSTA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_StasiunKRL_3_0() {
+            return {
+                pane: 'pane_StasiunKRL_3',
+                radius: 10.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,255,255,1.0)',
+                interactive: true,
+            }
+        }
+        function style_StasiunKRL_3_1() {
+            return {
+                pane: 'pane_StasiunKRL_3',
+                icon: L.divIcon({
+                    className: 'transit-div-marker',
+                    html: '<span class="transit-glyph krl"><i class="fas fa-train"></i></span>',
+                    iconSize: [20, 20],
+                    iconAnchor: [10, 10],
+                    popupAnchor: [0, -9]
+                }),
+                interactive: true
+            };
+        }
+        map.createPane('pane_StasiunKRL_3');
+        map.getPane('pane_StasiunKRL_3').style.zIndex = 403;
+        map.getPane('pane_StasiunKRL_3').style['mix-blend-mode'] = 'normal';
+        var layer_StasiunKRL_3 = new L.geoJson.multiStyle(json_StasiunKRL_3, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_StasiunKRL_3',
+            layerName: 'layer_StasiunKRL_3',
+            pane: 'pane_StasiunKRL_3',
+            onEachFeature: pop_StasiunKRL_3,
+            pointToLayers: [function (feature, latlng) {
+                return L.marker(latlng, style_StasiunKRL_3_1(feature));
+            }]});
+        bounds_group.addLayer(layer_StasiunKRL_3);
+        map.addLayer(layer_StasiunKRL_3);
+        function pop_JalurTransjakarta_4(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td class="visible-with-data" id="KORIDOR" colspan="2"><strong>KORIDOR</strong><br />' + (feature.properties['KORIDOR'] !== null ? autolinker.link(String(feature.properties['KORIDOR']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">JURUSAN</th>\
+                        <td class="visible-with-data" id="JURUSAN">' + (feature.properties['JURUSAN'] !== null ? autolinker.link(String(feature.properties['JURUSAN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_JalurTransjakarta_4_0() {
+            return {
+                pane: 'pane_JalurTransjakarta_4',
+                opacity: 1,
+                color: 'rgba(57,158,60,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 3.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+        }
+        map.createPane('pane_JalurTransjakarta_4');
+        map.getPane('pane_JalurTransjakarta_4').style.zIndex = 404;
+        map.getPane('pane_JalurTransjakarta_4').style['mix-blend-mode'] = 'normal';
+        var layer_JalurTransjakarta_4 = new L.geoJson(json_JalurTransjakarta_4, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_JalurTransjakarta_4',
+            layerName: 'layer_JalurTransjakarta_4',
+            pane: 'pane_JalurTransjakarta_4',
+            onEachFeature: pop_JalurTransjakarta_4,
+            style: style_JalurTransjakarta_4_0,
+        });
+        bounds_group.addLayer(layer_JalurTransjakarta_4);
+        map.addLayer(layer_JalurTransjakarta_4);
+        function pop_HalteTransjakarta_5(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td class="visible-with-data" id="NAMA" colspan="2"><strong>NAMA</strong><br />' + (feature.properties['NAMA'] !== null ? autolinker.link(String(feature.properties['NAMA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">JENIS</th>\
+                        <td class="visible-with-data" id="JENIS">' + (feature.properties['JENIS'] !== null ? autolinker.link(String(feature.properties['JENIS']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">KELURAHAN</th>\
+                        <td class="visible-with-data" id="KELURAHAN">' + (feature.properties['KELURAHAN'] !== null ? autolinker.link(String(feature.properties['KELURAHAN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">KECAMATAN</th>\
+                        <td class="visible-with-data" id="KECAMATAN">' + (feature.properties['KECAMATAN'] !== null ? autolinker.link(String(feature.properties['KECAMATAN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">KOTA_ADMIN</th>\
+                        <td class="visible-with-data" id="KOTA_ADMIN">' + (feature.properties['KOTA_ADMIN'] !== null ? autolinker.link(String(feature.properties['KOTA_ADMIN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">ALAMAT</th>\
+                        <td class="visible-with-data" id="ALAMAT">' + (feature.properties['ALAMAT'] !== null ? autolinker.link(String(feature.properties['ALAMAT']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">KORIDOR</th>\
+                        <td class="visible-with-data" id="KORIDOR">' + (feature.properties['KORIDOR'] !== null ? autolinker.link(String(feature.properties['KORIDOR']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_HalteTransjakarta_5_0() {
+            return {
+                pane: 'pane_HalteTransjakarta_5',
+                radius: 10.000000000000005,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,255,255,1.0)',
+                interactive: true,
+            }
+        }
+        function style_HalteTransjakarta_5_1() {
+            return {
+                pane: 'pane_HalteTransjakarta_5',
+                icon: L.divIcon({
+                    className: 'transit-div-marker',
+                    html: '<span class="transit-glyph tj"><i class="fas fa-bus"></i></span>',
+                    iconSize: [20, 20],
+                    iconAnchor: [10, 10],
+                    popupAnchor: [0, -9]
+                }),
+                interactive: true
+            };
+        }
+        map.createPane('pane_HalteTransjakarta_5');
+        map.getPane('pane_HalteTransjakarta_5').style.zIndex = 405;
+        map.getPane('pane_HalteTransjakarta_5').style['mix-blend-mode'] = 'normal';
+        var layer_HalteTransjakarta_5 = new L.geoJson.multiStyle(json_HalteTransjakarta_5, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_HalteTransjakarta_5',
+            layerName: 'layer_HalteTransjakarta_5',
+            pane: 'pane_HalteTransjakarta_5',
+            onEachFeature: pop_HalteTransjakarta_5,
+            pointToLayers: [function (feature, latlng) {
+                return L.marker(latlng, style_HalteTransjakarta_5_1(feature));
+            }]});
+        bounds_group.addLayer(layer_HalteTransjakarta_5);
+        map.addLayer(layer_HalteTransjakarta_5);
+        function pop_RelMRT_6(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">description</th>\
+                        <td class="visible-with-data" id="description">' + (feature.properties['description'] !== null ? autolinker.link(String(feature.properties['description']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">from</th>\
+                        <td class="visible-with-data" id="from">' + (feature.properties['from'] !== null ? autolinker.link(String(feature.properties['from']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="name" colspan="2"><strong>name</strong><br />' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">network</th>\
+                        <td class="visible-with-data" id="network">' + (feature.properties['network'] !== null ? autolinker.link(String(feature.properties['network']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">operator</th>\
+                        <td class="visible-with-data" id="operator">' + (feature.properties['operator'] !== null ? autolinker.link(String(feature.properties['operator']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">ref</th>\
+                        <td class="visible-with-data" id="ref">' + (feature.properties['ref'] !== null ? autolinker.link(String(feature.properties['ref']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">route</th>\
+                        <td class="visible-with-data" id="route">' + (feature.properties['route'] !== null ? autolinker.link(String(feature.properties['route']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">to</th>\
+                        <td class="visible-with-data" id="to">' + (feature.properties['to'] !== null ? autolinker.link(String(feature.properties['to']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_RelMRT_6_0() {
+            return {
+                pane: 'pane_RelMRT_6',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'round',
+                lineJoin: 'round',
+                weight: 8.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+        }
+        function style_RelMRT_6_1() {
+            return {
+                pane: 'pane_RelMRT_6',
+                opacity: 1,
+                color: 'rgba(8,126,188,1.0)',
+                dashArray: '',
+                lineCap: 'round',
+                lineJoin: 'round',
+                weight: 6.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+        }
+        map.createPane('pane_RelMRT_6');
+        map.getPane('pane_RelMRT_6').style.zIndex = 406;
+        map.getPane('pane_RelMRT_6').style['mix-blend-mode'] = 'normal';
+        var layer_RelMRT_6 = new L.geoJson.multiStyle(json_RelMRT_6, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_RelMRT_6',
+            layerName: 'layer_RelMRT_6',
+            pane: 'pane_RelMRT_6',
+            onEachFeature: pop_RelMRT_6,
+            styles: [style_RelMRT_6_0,style_RelMRT_6_1,]
+        });
+        bounds_group.addLayer(layer_RelMRT_6);
+        map.addLayer(layer_RelMRT_6);
+        function pop_StasiunMRT_7(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">description</th>\
+                        <td class="visible-with-data" id="description">' + (feature.properties['description'] !== null ? autolinker.link(String(feature.properties['description']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="name" colspan="2"><strong>name</strong><br />' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">network</th>\
+                        <td class="visible-with-data" id="network">' + (feature.properties['network'] !== null ? autolinker.link(String(feature.properties['network']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">operator</th>\
+                        <td class="visible-with-data" id="operator">' + (feature.properties['operator'] !== null ? autolinker.link(String(feature.properties['operator']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">ref</th>\
+                        <td class="visible-with-data" id="ref">' + (feature.properties['ref'] !== null ? autolinker.link(String(feature.properties['ref']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">route</th>\
+                        <td class="visible-with-data" id="route">' + (feature.properties['route'] !== null ? autolinker.link(String(feature.properties['route']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_StasiunMRT_7_0() {
+            return {
+                pane: 'pane_StasiunMRT_7',
+                radius: 10.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,246,246,1.0)',
+                interactive: true,
+            }
+        }
+        function style_StasiunMRT_7_1() {
+            return {
+                pane: 'pane_StasiunMRT_7',
+                icon: L.divIcon({
+                    className: 'transit-div-marker',
+                    html: '<span class="transit-glyph mrt"><i class="fas fa-subway"></i></span>',
+                    iconSize: [20, 20],
+                    iconAnchor: [10, 10],
+                    popupAnchor: [0, -9]
+                }),
+                interactive: true
+            };
+        }
+        map.createPane('pane_StasiunMRT_7');
+        map.getPane('pane_StasiunMRT_7').style.zIndex = 407;
+        map.getPane('pane_StasiunMRT_7').style['mix-blend-mode'] = 'normal';
+        var layer_StasiunMRT_7 = new L.geoJson.multiStyle(json_StasiunMRT_7, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_StasiunMRT_7',
+            layerName: 'layer_StasiunMRT_7',
+            pane: 'pane_StasiunMRT_7',
+            onEachFeature: pop_StasiunMRT_7,
+            pointToLayers: [function (feature, latlng) {
+                return L.marker(latlng, style_StasiunMRT_7_1(feature));
+            }]});
+        bounds_group.addLayer(layer_StasiunMRT_7);
+        map.addLayer(layer_StasiunMRT_7);
+        const url = {"Nominatim OSM": "https://nominatim.openstreetmap.org/search?format=geojson&addressdetails=1&",
+        "France BAN": "https://api-adresse.data.gouv.fr/search/?"}
+        var photonControl = L.control.photon({
+            url: url["Nominatim OSM"],
+            feedbackLabel: '',
+            position: 'topleft',
+            includePosition: true,
+            initial: true,
+            // resultsHandler: myHandler,
+        }).addTo(map);
+        photonControl._container.childNodes[0].style.borderRadius="10px"
+        // Create a variable to store the geoJSON data
+        var x = null;
+        // Create a variable to store the marker
+        var marker = null;
+        // Add an event listener to the Photon control to create a marker from the returned geoJSON data
+        var z = null;
+        photonControl.on('selected', function(e) {
+            console.log(photonControl.search.resultsContainer);
+            if (x != null) {
+                map.removeLayer(obj3.marker);
+                map.removeLayer(x);
+            }
+            obj2.gcd = e.choice;
+            x = L.geoJSON(obj2.gcd).addTo(map);
+            var label = typeof obj2.gcd.properties.label === 'undefined' ? obj2.gcd.properties.display_name : obj2.gcd.properties.label;
+            obj3.marker = L.marker(x.getLayers()[0].getLatLng()).bindPopup(label).addTo(map);
+            map.setView(x.getLayers()[0].getLatLng(), 17);
+            z = typeof e.choice.properties.label === 'undefined'? e.choice.properties.display_name : e.choice.properties.label;
+            console.log(e);
+            e.target.input.value = z;
+        });
+        var search = document.getElementsByClassName("leaflet-photon leaflet-control")[0];
+        search.classList.add("leaflet-control-search")
+        search.style.display = "flex";
+        search.style.backgroundColor="rgba(255,255,255,0.5)" 
+
+        // Create the new button element
+        var button = document.createElement("div");
+        button.id = "gcd-button-control";
+        button.className = "gcd-gl-btn fa fa-search search-button";
+
+        // Insert the button at the beginning of the search control
+        search.insertBefore(button, search.firstChild);
+        last = search.lastChild;
+        last.style.display = "none";
+        button.addEventListener("click", function (e) {
+            var opening = last.style.display === "none" || last.style.display === "";
+            last.style.display = opening ? "block" : "none";
+            search.style.width = opening ? "220px" : "42px";
+            search.style.minWidth = opening ? "220px" : "42px";
+            if (opening) {
+                last.focus();
+            }
+        });
+        var overlaysTree = [
+        {label: '<b>MRT </b>',  selectAllCheckbox: true, children: [
+            {label: '<img src="legend/StasiunMRT_7.png" /> Stasiun MRT', layer: layer_StasiunMRT_7},
+            {label: '<img src="legend/RelMRT_6.png" /> Rel MRT', layer: layer_RelMRT_6},]},
+        {label: '<b>Transjakarta</b>',  selectAllCheckbox: true, children: [
+            {label: '<img src="legend/HalteTransjakarta_5.png" /> Halte Transjakarta', layer: layer_HalteTransjakarta_5},
+            {label: '<img src="legend/JalurTransjakarta_4.png" /> Jalur Transjakarta', layer: layer_JalurTransjakarta_4},]},
+        {label: '<b>KRL</b>',  selectAllCheckbox: true, children: [
+            {label: '<img src="legend/StasiunKRL_3.png" /> Stasiun KRL', layer: layer_StasiunKRL_3},
+            {label: '<img src="legend/Rel_Kereta_2.png" /> Rel_Kereta', layer: layer_Rel_Kereta_2},]},
+            {label: '<img src="legend/Jakarta_1.png" /> Jakarta', layer: layer_Jakarta_1},
+            ]
+        var lay = L.control.layers.tree(null, overlaysTree,{
+            //namedToggle: true,
+            //selectorBack: false,
+            //closedSymbol: '&#8862; &#x1f5c0;',
+            //openedSymbol: '&#8863; &#x1f5c1;',
+            //collapseAll: 'Collapse all',
+            //expandAll: 'Expand all',
+            collapsed: false, 
+        });
+        lay.addTo(map);
+        lay.getContainer().classList.add('transport-layers-control');
+		document.addEventListener("DOMContentLoaded", function() {
+            // set new Layers List height which considers toggle icon
+            function newLayersListHeight() {
+                var layerScrollbarElement = document.querySelector('.leaflet-control-layers-scrollbar');
+                if (layerScrollbarElement) {
+                    var layersListElement = document.querySelector('.leaflet-control-layers-list');
+                    var originalHeight = layersListElement.style.height 
+                        || window.getComputedStyle(layersListElement).height;
+                    var newHeight = parseFloat(originalHeight) - 50;
+                    layersListElement.style.height = newHeight + 'px';
+                }
+            }
+            var isLayersListExpanded = true;
+            var controlLayersElement = document.querySelector('.leaflet-control-layers');
+            var toggleLayerControl = document.querySelector('.leaflet-control-layers-toggle');
+            // toggle Collapsed/Expanded and apply new Layers List height
+            toggleLayerControl.addEventListener('click', function() {
+                if (isLayersListExpanded) {
+                    controlLayersElement.classList.remove('leaflet-control-layers-expanded');
+                } else {
+                    controlLayersElement.classList.add('leaflet-control-layers-expanded');
+                }
+                isLayersListExpanded = !isLayersListExpanded;
+                newLayersListHeight()
+            });	
+			// apply new Layers List height if toggle layerstree
+			if (controlLayersElement) {
+				controlLayersElement.addEventListener('click', function(event) {
+					var toggleLayerHeaderPointer = event.target.closest('.leaflet-layerstree-header-pointer span');
+					if (toggleLayerHeaderPointer) {
+						newLayersListHeight();
+					}
+				});
+			}
+            // Collapsed/Expanded at Start to apply new height
+            setTimeout(function() {
+                toggleLayerControl.click();
+            }, 10);
+            setTimeout(function() {
+                toggleLayerControl.click();
+            }, 10);
+            // Collapsed touch/small screen
+            var isSmallScreen = window.innerWidth < 650;
+            if (isSmallScreen) {
+                setTimeout(function() {
+                    controlLayersElement.classList.remove('leaflet-control-layers-expanded');
+                    isLayersListExpanded = !isLayersListExpanded;
+                }, 500);
+            }  
+        });       
+        setBounds();
+        var mapDiv = document.getElementById('map');
+        var row = document.createElement('div');
+        row.className="row";
+        row.id="all";
+        row.style.height = "650px";
+        var col1 = document.createElement('div');
+        col1.className="col9";
+        col1.id = "mapWindow";
+        col1.style.height = "100%";
+        col1.style.width = "100%";
+        col1.style.display = "inline-block";
+        var col2 = document.createElement('div');
+        col2.className="col3";
+        col2.id = "menu";
+        col2.style.display = "inline-block";
+        mapDiv.parentNode.insertBefore(row, mapDiv);
+        document.getElementById("all").appendChild(col1);
+        document.getElementById("all").appendChild(col2);
+        col1.appendChild(mapDiv);
+        // Intro ringkas dan legenda mengambang; panel samping tidak digunakan agar peta menjadi fokus.
+        var intro = document.createElement('div');
+        intro.className = 'map-intro';
+        intro.innerHTML = '<strong>JARINGAN TRANSPORTASI PUBLIK</strong> · Jakarta dan wilayah sekitarnya';
+        col1.appendChild(intro);
+
+        // Filter cepat: tampilkan semua moda atau satu moda saja.
+        var modeControl = document.createElement('div');
+        modeControl.className = 'transport-mode-control';
+        modeControl.innerHTML = `
+          <span class="mode-label">TAMPILKAN:</span>
+          <button type="button" data-mode="all" class="active">Semua</button>
+          <button type="button" data-mode="mrt">MRT saja</button>
+          <button type="button" data-mode="tj">TransJakarta saja</button>
+          <button type="button" data-mode="krl">KRL saja</button>`;
+        document.getElementById('mode-control-placeholder').appendChild(modeControl);
+
+        var transportLayers = {
+          mrt: [layer_StasiunMRT_7, layer_RelMRT_6],
+          tj: [layer_HalteTransjakarta_5, layer_JalurTransjakarta_4],
+          krl: [layer_StasiunKRL_3, layer_Rel_Kereta_2]
+        };
+        // Ringkasan jumlah fitur dihitung langsung dari layer titik QGIS2Web.
+        function updateNetworkSnapshot() {
+          var mrtCount = layer_StasiunMRT_7.getLayers().length;
+          var tjCount = layer_HalteTransjakarta_5.getLayers().length;
+          var krlCount = layer_StasiunKRL_3.getLayers().length;
+          document.getElementById('count-mrt').textContent = mrtCount.toLocaleString('id-ID');
+          document.getElementById('count-tj').textContent = tjCount.toLocaleString('id-ID');
+          document.getElementById('count-krl').textContent = krlCount.toLocaleString('id-ID');
+          document.getElementById('count-total').textContent = (mrtCount + tjCount + krlCount).toLocaleString('id-ID');
+        }
+        updateNetworkSnapshot();
+        function setTransportMode(mode) {
+          Object.keys(transportLayers).forEach(function(key) {
+            transportLayers[key].forEach(function(layer) {
+              if (map.hasLayer(layer)) map.removeLayer(layer);
+            });
+          });
+          var selected = mode === 'all'
+            ? [].concat(transportLayers.mrt, transportLayers.tj, transportLayers.krl)
+            : (transportLayers[mode] || []);
+          selected.forEach(function(layer) { map.addLayer(layer); });
+          modeControl.querySelectorAll('button[data-mode]').forEach(function(btn) {
+            btn.classList.toggle('active', btn.dataset.mode === mode);
+          });
+        }
+        modeControl.querySelectorAll('button[data-mode]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            setTransportMode(btn.dataset.mode);
+          });
+        });
+
+        var legend = document.createElement('section');
+        legend.className = 'map-legend';
+        legend.innerHTML = `
+          <h2>LEGENDA PETA</h2>
+          <p class="legend-sub">Simbol jaringan dan titik layanan transportasi</p>
+          <div class="legend-row"><span class="legend-line mrt"></span>Jalur MRT Jakarta</div>
+          <div class="legend-row"><span class="legend-dot mrt"></span>Stasiun MRT</div>
+          <div class="legend-row"><span class="legend-line tj"></span>Jalur Transjakarta</div>
+          <div class="legend-row"><span class="legend-dot tj"></span>Halte Transjakarta</div>
+          <div class="legend-row"><span class="legend-line krl"></span>Rel KRL / Kereta</div>
+          <div class="legend-row"><span class="legend-dot krl"></span>Stasiun KRL</div>
+          <div class="legend-note">Klik titik atau garis pada peta untuk melihat atribut. Pilih Semua, MRT saja, TransJakarta saja, atau KRL saja pada filter di kanan atas.</div>`;
+        col2.innerHTML = '';
+        col1.appendChild(legend);
+        // Basemap: ESRI Topographic (awal) dan ESRI Satellite.
+        var esriImagery = L.tileLayer(
+          'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Imagery &copy; Esri', maxZoom: 19
+          }
+        );
+        var basemapControl = L.control.layers({
+          "ESRI Topographic": layer_ESRITopo_0,
+          "ESRI Satellite": esriImagery
+        }, null, { position: 'bottomright', collapsed: true }).addTo(map);
+        basemapControl.getContainer().classList.add('basemap-control');
+
+        L.control.scale({ position: 'bottomleft', metric: true, imperial: false }).addTo(map);
+
+        // Tombol Lokasi Anda: minta izin lokasi browser, lalu pusatkan peta.
+        var LocateControl = L.Control.extend({
+          options: { position: 'topleft' },
+          onAdd: function() {
+            var container = L.DomUtil.create('div', 'leaflet-control locate-control');
+            var button = L.DomUtil.create('button', '', container);
+            button.type = 'button';
+            button.textContent = '◎ Lokasi Anda';
+            button.title = 'Tampilkan lokasi Anda pada peta';
+            L.DomEvent.disableClickPropagation(container);
+            L.DomEvent.on(button, 'click', function() {
+              if (!navigator.geolocation) {
+                alert('Browser ini tidak mendukung geolokasi.');
+                return;
+              }
+              button.disabled = true;
+              button.textContent = 'Mencari lokasi…';
+              map.locate({ setView: true, maxZoom: 15, enableHighAccuracy: true, timeout: 12000 });
+            });
+            map.on('locationfound', function(e) {
+              if (window.userLocationLayer) map.removeLayer(window.userLocationLayer);
+              window.userLocationLayer = L.featureGroup([
+                L.circle(e.latlng, { radius: e.accuracy, color: '#176b55', weight: 1, fillOpacity: .08 }),
+                L.circleMarker(e.latlng, { radius: 7, color: '#fff', weight: 2, fillColor: '#176b55', fillOpacity: 1 })
+                  .bindPopup('<strong>Lokasi Anda</strong><br>Akurasi sekitar ' + Math.round(e.accuracy) + ' meter.')
+              ]).addTo(map);
+              button.disabled = false;
+              button.textContent = '◎ Lokasi Anda';
+              window.userLocationLayer.openPopup();
+            });
+            map.on('locationerror', function() {
+              button.disabled = false;
+              button.textContent = '◎ Lokasi Anda';
+              alert('Lokasi tidak dapat diakses. Izinkan akses lokasi untuk situs ini, lalu coba lagi.');
+            });
+            return container;
+          }
+        });
+        map.addControl(new LocateControl());
+
+        setTimeout(function(){ map.invalidateSize(); }, 450);
+        setTimeout(function(){ window.scrollTo(0, 0); }, 100);
+        document.documentElement.style.overflowY = "auto";
+        document.body.style.overflowY = "auto";
+        window.addEventListener("resize", function(){ map.invalidateSize(); });
+        resetLabels([layer_Jakarta_1]);
+        map.on("zoomend", function(){
+            resetLabels([layer_Jakarta_1]);
+        });
+        map.on("layeradd", function(){
+            resetLabels([layer_Jakarta_1]);
+        });
+        map.on("layerremove", function(){
+            resetLabels([layer_Jakarta_1]);
+        });
+        </script>
+    </body>
+</html>
